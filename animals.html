@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animals - A living Yellowstone: lidar, remote sensing and a wildlife simulation</title>
+<style>
+body{margin:0;background:#fbfaf7;color:#222;font:18px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:50rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+header h1{font-size:1.55rem;line-height:1.3;margin:1rem 0 .3rem;font-weight:normal}
+header .by{margin:0;color:#555;font-size:.95rem}
+nav{margin:1rem 0 0;padding:.5rem 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb;font-size:.95rem}
+nav a{color:#1F5FA8;margin-right:1.1rem;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+nav b{margin-right:1.1rem;white-space:nowrap}
+a{color:#1F5FA8}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+figure{margin:1.3rem 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #ccc}
+figcaption,.cap{font-size:.85rem;color:#555;margin:.4rem 0 0;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.note{background:#f1eee6;border-left:3px solid #b9a66b;padding:.6rem .9rem;font-size:.95rem}
+table{border-collapse:collapse;margin:1rem 0 0;font-size:.9rem;font-family:Arial,Helvetica,sans-serif}
+td,th{border:1px solid #bbb;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#eee}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;align-items:start}
+.pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
+footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
+.leg{border-top:1px solid #ccc;padding:.4rem 0 .8rem;scroll-margin-top:1rem}
+.leg h3{margin:.8rem 0 .2rem}
+.leg .meta{font-family:Arial,Helvetica,sans-serif;font-size:.8rem;color:#666;margin:0}
+.leg .goal{margin:.3rem 0}
+.leg ul{margin:.3rem 0 0;padding-left:1.2rem}
+.leg .src{font-size:.85rem;color:#555;font-family:Arial,Helvetica,sans-serif}
+.days{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:2px;height:140px;align-items:end}
+.days li{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font:11px Arial,Helvetica,sans-serif;text-align:center;color:#666}
+.days a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-decoration:none;color:#666}
+.days .bar{display:block;background:#1F5FA8;border-radius:2px 2px 0 0;min-height:2px}
+.days .q .bar{background:#ddd}
+ul.refs{list-style:none;padding:0}
+.refs li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;padding:.6rem 0;border-top:1px solid #ddd;font-size:.92rem;overflow-wrap:anywhere}
+.refs li:target{background:#fdf0bd}
+@media(max-width:640px){.side{grid-template-columns:1fr}.refs li{grid-template-columns:1fr}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>A living Yellowstone: lidar, remote sensing and a wildlife simulation</h1>
+  <p class="by">Colton Goodrich</p>
+</header>
+<nav><a href="index.html">Overview</a><a href="terrain.html">Terrain</a><a href="groundcover.html">Ground types</a><b>Animals</b><a href="progress.html">Progress log</a><a href="data.html">Data and sources</a></nav>
+<h2 id="what">Elk and bison on measured ground</h2>
+<p>The animals are a simulation, not animations. Each elk and bison has needs (food, water, rest, safety),
+senses, a place in its herd and, with realism on, a bit of its own personality. Herds graze, lie down to chew the cud,
+walk to water, shelter in the trees at midday, move between meadows, and split and rejoin. Calves stay near their
+mothers, nurse and make some of their own choices. Everything runs on the same lidar ground as the game: animals use
+real tree cover, keep out of hot springs and deep water, drink along the creek banks and avoid steep banks.</p>
+<p>A game day is a true 24 hours with fixed 0.1 s steps, so behaviour does not change with playback speed.  Weather through the day follows the Old Faithful weather station
+record for summer 2024, as recorded, with no gaps filled in.</p>
+
+<h2 id="numbers">How many animals</h2>
+<p>Herd sizes follow the National Park Service: the Madison-Firehole elk are "less than 100 animals", and summer bison
+groups average about 200. The game runs four elk herds of 22 plus 8 bulls (96 elk) and three bison herds of 65 (195
+bison). The split into herds is a tuning choice, not a measurement.</p>
+
+<h2 id="checks">How it is checked</h2>
+<figure>
+  <a href="img/elk_budget.png"><img src="img/elk_budget.png" alt="Bar chart of the share of the day elk spend feeding, resting and moving, simulated and wild." style="max-width:34rem"></a>
+  <figcaption>Figure 1. How elk split their day: simulated 24 h runs (December 8, before the summer herd sizes) against wild Rocky Mountain elk in Green and
+  Bear (1990), which found 51 % feeding, 36 % resting and 11 % moving (from the paper's abstract). The simulated elk
+  move too little and rest too much.</figcaption>
+</figure>
+<ul>
+<li><b>Field studies set the rules and the targets.</b> Vigilance (time spent watching for danger) comes from
+Laundr&eacute; and others (2001); bison nursing from Hasspacher and Sambraus (2005); the four-part elk day from Roberts
+and others (2017); how long elk stay away from a grazed patch from Seidel and Boyce (2015). The full list, with how
+far each was used, is on <a href="data.html">Data and sources</a>.</li>
+<li><b>Hunting was checked against wolf research.</b> With predators on, catches per chase rose from 27 % to 64 %
+once prey could tire, against 52 % in the wolf ethogram of MacNulty and others (2007), used only as a yardstick
+(its authors say those figures are not hunting success rates). Predators are off by default while the grazing
+behaviour is refined.</li>
+<li><b>Every change is tested against saved runs.</b> Over 370 automated tests, and with the realism switches off,
+twelve trace comparisons and three full-day logs that must stay identical.</li>
+<li><b>A scanner flags anything odd.</b> The Wildlife Observatory records a full day and flags animals that are
+stuck, bouncing, left behind, in deep water or on steep ground, so problems are counted rather than guessed.</li>
+</ul>
+<figure>
+  <a href="img/observatory.png"><img src="img/observatory.png" alt="Wildlife Observatory replay page: map of herds, water spots and wallows, with a timeline of flagged moments."></a>
+  <figcaption>Figure 2. The Wildlife Observatory: one recorded day as a web page. Herds (elk orange, bison purple),
+  herd patches, wallows and water spots on the map; red marks on the timeline are moments the scanner flagged.</figcaption>
+</figure>
+
+<h2 id="stuck">The current problem: crowds</h2>
+<p>Moving to real summer herd sizes (from 49 animals to about 290) raised flagged problems from under 10 a day to
+about 350. Herd distances now grow with herd size, animals wedged between lying herd-mates are freed, and ordinary
+herd traffic is no longer counted as a problem. With three herds of 65 bison, a day now has about 62 flagged
+episodes, about 10 of them animals stuck, and stalls over 3 minutes are rare. Eight further suggested fixes were each
+tested on their own; none helped, so none were kept.</p>
+
+<div class="pn"><a href="groundcover.html">&larr; Ground types</a><a href="progress.html">Progress log &rarr;</a></div>
+<footer>Built 2026-12-19 from the project's change log, research log and pipeline outputs. Work in progress: pages are
+updated as the project develops. Data sources and their terms are listed on <a href="data.html">Data and sources</a>.</footer>
+</div>
+</body>
+</html>

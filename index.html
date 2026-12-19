@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview - A living Yellowstone: lidar, remote sensing and a wildlife simulation</title>
+<style>
+body{margin:0;background:#fbfaf7;color:#222;font:18px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:50rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+header h1{font-size:1.55rem;line-height:1.3;margin:1rem 0 .3rem;font-weight:normal}
+header .by{margin:0;color:#555;font-size:.95rem}
+nav{margin:1rem 0 0;padding:.5rem 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb;font-size:.95rem}
+nav a{color:#1F5FA8;margin-right:1.1rem;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+nav b{margin-right:1.1rem;white-space:nowrap}
+a{color:#1F5FA8}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+figure{margin:1.3rem 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #ccc}
+figcaption,.cap{font-size:.85rem;color:#555;margin:.4rem 0 0;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.note{background:#f1eee6;border-left:3px solid #b9a66b;padding:.6rem .9rem;font-size:.95rem}
+table{border-collapse:collapse;margin:1rem 0 0;font-size:.9rem;font-family:Arial,Helvetica,sans-serif}
+td,th{border:1px solid #bbb;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#eee}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;align-items:start}
+.pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
+footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
+.leg{border-top:1px solid #ccc;padding:.4rem 0 .8rem;scroll-margin-top:1rem}
+.leg h3{margin:.8rem 0 .2rem}
+.leg .meta{font-family:Arial,Helvetica,sans-serif;font-size:.8rem;color:#666;margin:0}
+.leg .goal{margin:.3rem 0}
+.leg ul{margin:.3rem 0 0;padding-left:1.2rem}
+.leg .src{font-size:.85rem;color:#555;font-family:Arial,Helvetica,sans-serif}
+.days{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:2px;height:140px;align-items:end}
+.days li{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font:11px Arial,Helvetica,sans-serif;text-align:center;color:#666}
+.days a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-decoration:none;color:#666}
+.days .bar{display:block;background:#1F5FA8;border-radius:2px 2px 0 0;min-height:2px}
+.days .q .bar{background:#ddd}
+ul.refs{list-style:none;padding:0}
+.refs li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;padding:.6rem 0;border-top:1px solid #ddd;font-size:.92rem;overflow-wrap:anywhere}
+.refs li:target{background:#fdf0bd}
+@media(max-width:640px){.side{grid-template-columns:1fr}.refs li{grid-template-columns:1fr}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>A living Yellowstone: lidar, remote sensing and a wildlife simulation</h1>
+  <p class="by">Colton Goodrich</p>
+</header>
+<nav><b>Overview</b><a href="terrain.html">Terrain</a><a href="groundcover.html">Ground types</a><a href="animals.html">Animals</a><a href="progress.html">Progress log</a><a href="data.html">Data and sources</a></nav>
+<h2 id="what">What this is</h2>
+<p>This project builds a piece of Yellowstone's Lower Geyser Basin as a game world from measured data, and puts
+elk and bison on it that behave like the real animals. The ground is built from the 2020 USGS airborne lidar survey
+(1.8 billion points over the core area). What the ground is made of (geyser sinter, microbial mats, meadow, forest
+floor, water) is mapped by a machine-learning model that reads lidar, aerial photos, radar and other satellite data together.
+The animals run on a simulation checked against published field studies.</p>
+<p>The rule for the whole project: <b>only official, surveyed or measured sources</b>. Values that are only calculated
+or interpolated are not filled in. Where the model or a hand label stands in for a measurement, the pages say so.</p>
+
+<figure>
+  <a href="img/pbr8_fpp_100_on.jpg"><img src="img/pbr8_fpp_100_on.jpg" alt="In-game view from 100 m above Fountain Paint Pot: pale sinter, orange microbial mats, lodgepole forest and the road."></a>
+  <figcaption>Figure 1. In the game: Fountain Paint Pot from about 100 m up. Every height comes from the lidar;
+  the ground types come from the model; every tree stands where the lidar found a tree top.</figcaption>
+</figure>
+
+<h2 id="area">Study area</h2>
+<div class="side">
+<figure>
+  <a href="img/coverage.png"><img src="img/coverage.png" alt="Diagram of the game map with the land-cover area and the new-model box inside it, over lidar hillshade."></a>
+  <figcaption>Figure 2. The game map (grey, 8.5 x 16.4 km, from Fountain Flats to south of Old Faithful), the 5 x 8 km
+  area the ground-type pipeline covers so far (lidar hillshade), and the 2.8 x 2.2 km box with the newest model.</figcaption>
+</figure>
+<div>
+<p>The game map runs from Fountain Flats and Sentinel Meadows in the north to south of Old Faithful, about 139 km2,
+all on 0.5 m lidar ground. It is in UTM zone 12N (NAD83(2011), EPSG:6341) with NAVD88 heights.</p>
+<p>The ground-type mapping covers the 40 km2 core of the Lower Geyser Basin: the Firehole River, Fountain Flat,
+Fountain Paint Pot, the Great Fountain and Firehole Lake area, and the lodgepole forest around them. Extending it
+south (Midway Geyser Basin, Biscuit Basin, Old Faithful) is the next large step.</p>
+</div>
+</div>
+
+<h2 id="parts">The three parts</h2>
+<table>
+<tr><th>Part</th><th>What it does</th><th>Main data</th><th>Status</th></tr>
+<tr><td><a href="terrain.html">Terrain</a></td><td>0.5 m ground, rivers and lakes, hot springs, 1.09 million trees, buildings, bridges</td><td>USGS lidar 2020, USGS hydrography, NPS GIS, USGS hydrothermal map</td><td>Built for the whole game map</td></tr>
+<tr><td><a href="groundcover.html">Ground types</a></td><td>Eight ground types at 0.5 m, shown and toggled in the game</td><td>Lidar, NAIP aerial photos, Sentinel-1, NISAR, Sentinel-2, Landsat, USGS thermal maps</td><td>Core 40 km2; labels being improved</td></tr>
+<tr><td><a href="animals.html">Animals</a></td><td>About 96 elk and 195 bison with daily routines, herds, calves, water, shade and weather</td><td>Field studies, NPS herd counts, Old Faithful weather station</td><td>Running; stuck cases being reduced</td></tr>
+</table>
+
+<h2 id="status">Where it stands (December 2026)</h2>
+<ul>
+<li>The terrain and animals run together in Unity. The old Godot version was retired on December 17.</li>
+<li>The ground-type pipeline was built and run on December 18. A second round of labels on December 19 made ponds
+fill with water and the river continuous, but also brought in square patches from the 10 m satellite bands.
+Those are being fixed next (see <a href="groundcover.html#limits">limits</a>).</li>
+<li>The <a href="progress.html">progress log</a> lists what changed on every day of the project.</li>
+</ul>
+
+<div class="pn"><span></span><a href="terrain.html">Terrain &rarr;</a></div>
+<footer>Built 2026-12-19 from the project's change log, research log and pipeline outputs. Work in progress: pages are
+updated as the project develops. Data sources and their terms are listed on <a href="data.html">Data and sources</a>.</footer>
+</div>
+</body>
+</html>

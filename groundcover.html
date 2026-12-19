@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground types - A living Yellowstone: lidar, remote sensing and a wildlife simulation</title>
+<style>
+body{margin:0;background:#fbfaf7;color:#222;font:18px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:50rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+header h1{font-size:1.55rem;line-height:1.3;margin:1rem 0 .3rem;font-weight:normal}
+header .by{margin:0;color:#555;font-size:.95rem}
+nav{margin:1rem 0 0;padding:.5rem 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb;font-size:.95rem}
+nav a{color:#1F5FA8;margin-right:1.1rem;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+nav b{margin-right:1.1rem;white-space:nowrap}
+a{color:#1F5FA8}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+figure{margin:1.3rem 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #ccc}
+figcaption,.cap{font-size:.85rem;color:#555;margin:.4rem 0 0;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.note{background:#f1eee6;border-left:3px solid #b9a66b;padding:.6rem .9rem;font-size:.95rem}
+table{border-collapse:collapse;margin:1rem 0 0;font-size:.9rem;font-family:Arial,Helvetica,sans-serif}
+td,th{border:1px solid #bbb;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#eee}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;align-items:start}
+.pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
+footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
+.leg{border-top:1px solid #ccc;padding:.4rem 0 .8rem;scroll-margin-top:1rem}
+.leg h3{margin:.8rem 0 .2rem}
+.leg .meta{font-family:Arial,Helvetica,sans-serif;font-size:.8rem;color:#666;margin:0}
+.leg .goal{margin:.3rem 0}
+.leg ul{margin:.3rem 0 0;padding-left:1.2rem}
+.leg .src{font-size:.85rem;color:#555;font-family:Arial,Helvetica,sans-serif}
+.days{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:2px;height:140px;align-items:end}
+.days li{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font:11px Arial,Helvetica,sans-serif;text-align:center;color:#666}
+.days a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-decoration:none;color:#666}
+.days .bar{display:block;background:#1F5FA8;border-radius:2px 2px 0 0;min-height:2px}
+.days .q .bar{background:#ddd}
+ul.refs{list-style:none;padding:0}
+.refs li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;padding:.6rem 0;border-top:1px solid #ddd;font-size:.92rem;overflow-wrap:anywhere}
+.refs li:target{background:#fdf0bd}
+@media(max-width:640px){.side{grid-template-columns:1fr}.refs li{grid-template-columns:1fr}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>A living Yellowstone: lidar, remote sensing and a wildlife simulation</h1>
+  <p class="by">Colton Goodrich</p>
+</header>
+<nav><a href="index.html">Overview</a><a href="terrain.html">Terrain</a><b>Ground types</b><a href="animals.html">Animals</a><a href="progress.html">Progress log</a><a href="data.html">Data and sources</a></nav>
+<h2 id="goal">The question</h2>
+<p>Lidar gives the shape of the ground and the trees, but not what the open ground is made of. The basin is a
+patchwork of white geyser sinter, orange and brown microbial mats, bare gravel, dry and wet meadow, shrubs, forest
+floor and water, often changing within a few metres. The pipeline sorts every 0.5 m cell of the 40 km2 core
+into one of eight types, and the game paints each type with its own ground texture.</p>
+<table>
+<tr><th>Type</th><th>What it is here</th></tr>
+<tr><td>Sinter</td><td>Silica crust laid down by hot water; pale, hard, bare</td></tr>
+<tr><td>Microbial mat</td><td>Coloured mats of heat-loving microbes in hot runoff channels</td></tr>
+<tr><td>Bare ground</td><td>Gravel, sand and bare soil away from hot ground</td></tr>
+<tr><td>Dry meadow</td><td>Short, sparse grass on dry soil</td></tr>
+<tr><td>Wet meadow</td><td>Dense grass and sedge on wet ground</td></tr>
+<tr><td>Shrub</td><td>Low woody plants under 2 m</td></tr>
+<tr><td>Forest floor</td><td>Litter and ground under the lodgepole canopy</td></tr>
+<tr><td>Water</td><td>Open water the surveys missed, such as hot pools and side channels</td></tr>
+</table>
+<p class="cap">Surveyed water, roads, parking, trails, boardwalks and buildings are not predicted: the official
+outlines are laid over the model's answer.</p>
+
+<h2 id="sensors">What the model reads</h2>
+<p>Each sensor sees something different. The aerial photo gives colour at 0.5 m; the lidar gives height, canopy and
+roughness at 0.5 m; radar responds to surface roughness, plant structure and wetness; short-wave infrared separates
+minerals and dry from wet plants; winter thermal images show warm ground.</p>
+<figure>
+  <a href="img/sensors.jpg"><img src="img/sensors.jpg" alt="Six panels of the same area: aerial photo, lidar canopy height, Sentinel-1 radar, NISAR radar, Sentinel-2 short-wave infrared and Landsat winter temperature."></a>
+  <figcaption>Figure 1. The same 2.8 x 2.2 km window in six of the inputs. The radar and satellite layers are 10 to
+  30 m; the photo and lidar are 0.5 m. Warm ground in the Landsat panel follows the Firehole River and the
+  thermal areas east of Fountain Paint Pot.</figcaption>
+</figure>
+<table>
+<tr><th>Input</th><th>Date</th><th>Pixel</th><th>Used for</th></tr>
+<tr><td>USGS 3DEP lidar</td><td>Sep-Oct 2020</td><td>0.5 m</td><td>Height above ground, canopy, roughness, return counts</td></tr>
+<tr><td>USDA NAIP aerial photo (red, green, blue, near-infrared)</td><td>Aug 18, 2019</td><td>0.5 m</td><td>Colour, greenness (NDVI), water index (NDWI)</td></tr>
+<tr><td>Sentinel-1 C-band radar, 29 passes</td><td>Jul-Sep 2020</td><td>10 m</td><td>Backscatter, its summer variation, polarisation ratio</td></tr>
+<tr><td>NISAR L-band radar, 12 passes</td><td>Jul-Aug 2026</td><td>10 m</td><td>Backscatter through grass and sedge</td></tr>
+<tr><td>Sentinel-2, 51 scenes</td><td>Jul-Sep 2019-20</td><td>10-20 m</td><td>Short-wave infrared minerals and plant moisture</td></tr>
+<tr><td>Landsat 8/9 surface temperature, 4 scenes</td><td>Jan-Mar 2019-21</td><td>30 m grid (about 100 m sensor)</td><td>Warm ground in winter</td></tr>
+<tr><td>USGS thermal areas (2023) and Lower Geyser Basin geologic map</td><td>2023; 1982 map</td><td>vector</td><td>Inside a thermal area, mapped sinter, distance to mapped water</td></tr>
+<tr><td>Park GIS: land cover, fire history, lakes and rivers</td><td>various</td><td>vector</td><td>Hints only</td></tr>
+</table>
+<p>From these the pipeline builds 79 measures per cell, many at several window sizes (2 m, 5 m, 10 m), and a
+gradient-boosted tree model (LightGBM) learns which combinations mean which type.</p>
+
+<h2 id="labels">The answer key</h2>
+<p>A model has to be shown examples. These are the weak point. The first set was 200 squares of 10 x 10 m, named by
+eye on the 2019 aerial photo with the lidar canopy beside it. On December 19 a second set followed: a computer
+screen proposed 176 spots where the first model failed (water, wet meadow, mats, small clearings), and 89 of them
+were named by eye from close-ups; the other 87 were too mixed or shaded to call.</p>
+<p class="note">None of these labels was checked in the field. They are judgements from photos, not measurements.
+Replacing them with official mapped outlines where they exist (for example the US Fish and Wildlife Service National
+Wetlands Inventory for wet meadow) is an open task.</p>
+
+<h2 id="results">Results</h2>
+<figure>
+  <a href="img/classmap.jpg"><img src="img/classmap.jpg" alt="Map of the eight predicted ground types over the 5 by 8 km core area." style="max-width:34rem"></a>
+  <figcaption>Figure 2. Most likely ground type for every cell of the core area. Inside the magenta box the newest
+  model (both label sets) is shown; outside it, the first model.</figcaption>
+</figure>
+<figure>
+  <a href="img/f1.png"><img src="img/f1.png" alt="Bar chart of F1 score per ground type for the first and second label sets." style="max-width:38rem"></a>
+  <figcaption>Figure 3. Score per type in block cross-validation (the area is cut into 250 m blocks and each model is
+  tested on blocks it did not see). Water went from 0 to 0.96; shrub got worse. The rise is flattering: the new spots
+  were picked with the same measurements the model learns from, so many are easy cases.</figcaption>
+</figure>
+<figure>
+  <a href="img/labels_v2_box_naip_old_new.jpg"><img src="img/labels_v2_box_naip_old_new.jpg" alt="Aerial photo, first model and second model of the Fountain Paint Pot box side by side."></a>
+  <figcaption>Figure 4. Aerial photo, first model and second model of the Fountain Paint Pot box. Ponds now fill
+  with water and the river is continuous; square orange mat blocks have appeared on pale sinter at the top right.</figcaption>
+</figure>
+
+<h2 id="game">In the game</h2>
+<figure>
+  <a href="img/pbr8_ff_100_off_on.jpg"><img src="img/pbr8_ff_100_off_on.jpg" alt="Fountain Flat from 100 m, before and after the ground-type textures."></a>
+  <figcaption>Figure 5. Fountain Flat from 100 m with the ground-type maps off (left: the earlier blend of three
+photo textures) and on (right: each type with its own texture).</figcaption>
+</figure>
+<figure>
+  <a href="img/pbr8_fpp_walk_step3_vs_gate1.jpg"><img src="img/pbr8_fpp_walk_step3_vs_gate1.jpg" alt="Walking height view near Fountain Paint Pot with shared textures and with eight ground textures."></a>
+  <figcaption>Figure 6. Walking height near Fountain Paint Pot: the first version, where several types shared a
+  texture (left), and eight textures, one per type (right). The textures are CC0 photo scans from ambientCG.</figcaption>
+</figure>
+<figure>
+  <a href="img/labels_v2_ff100_fpp100.jpg"><img src="img/labels_v2_ff100_fpp100.jpg" alt="In-game views after the second label set."></a>
+  <figcaption>Figure 7. After the second label set. A faint orange square from one of the mat blocks is visible at
+  Fountain Paint Pot (right).</figcaption>
+</figure>
+
+<h2 id="limits">Limits and next steps</h2>
+<ul>
+<li><b>Square blocks.</b> The 10 m Sentinel-2 and radar measures can override the 0.5 m photo and print square
+patches. Next: retrain without the Sentinel-2 bands and compare.</li>
+<li><b>Labels by eye.</b> See the answer key above. Wet meadow in particular has no measured source yet, and is
+often confused with dry meadow (about 370 cells one way and 508 the other in testing).</li>
+<li><b>Coverage.</b> 40 of about 139 km2 of the game map. The south (Midway, Biscuit Basin, Old Faithful) has
+not been run and the model has not been checked there.</li>
+<li><b>Thermal detail.</b> Satellite thermal pixels are about 100 m, too coarse for pools a few metres across. A
+measured 1 m night-time airborne thermal survey of the basin (Utah State University for the NPS, 2010) exists but
+has no public download.</li>
+</ul>
+
+<div class="pn"><a href="terrain.html">&larr; Terrain</a><a href="animals.html">Animals &rarr;</a></div>
+<footer>Built 2026-12-19 from the project's change log, research log and pipeline outputs. Work in progress: pages are
+updated as the project develops. Data sources and their terms are listed on <a href="data.html">Data and sources</a>.</footer>
+</div>
+</body>
+</html>
