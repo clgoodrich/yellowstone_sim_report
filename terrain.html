@@ -72,6 +72,128 @@ National Hydrography Dataset for creeks, and the park's own lake and river layer
 automatically from the terrain were removed. Hot springs and geysers come from USGS map I-1373 (Muffler and others)
 and USGS place names; before that was added, only 8 of 149 surveyed springs in the first game area held water.</p>
 
+<h3 id="imperial">Imperial Geyser between eruptions</h3>
+<p>In a separate 500-metre test area, the team modelled Imperial Geyser at rest. The view from the rim shows
+fine ripples over the shallows and steam drifting above the main vent. The overhead view shows where the runoff
+splits around a small island and rejoins downstream.</p>
+<figure>
+  <a href="img/imperial-rim.jpg"><img src="img/imperial-rim.jpg" alt="Turquoise water and submerged fissures seen from the rim of Imperial Geyser in Unity."></a>
+  <figcaption>Unity test scene, version 6. The water uses the earlier version 4 colours and ripples.</figcaption>
+</figure>
+<figure>
+  <a href="img/imperial-runoff.jpg"><img src="img/imperial-runoff.jpg" alt="Overhead model with white mineral deposits west of the pool and an orange runoff channel to the southeast."></a>
+  <figcaption>North is up. The western deposits, shoreline and channel follow the version 5 terrain model.</figcaption>
+</figure>
+<p>The team traced the visible edges against a June 2016 Google Earth image and used the ruler in that image
+to set the scale. The model spans about 24 metres across the central fissure from west to east.
+That comparison checks the fit to the photograph. The underwater depths remain estimates. Hiding the water
+reveals the reshaped bed beneath the version 4 water surface.</p>
+<h3 id="imperial-eruption">How the eruption develops</h3>
+<p>The quiet scene is still available. A separate study follows one eruption from the first low splash
+through a series of taller surges. Droplets break away and fall back into the pool. Foam and ripples spread
+near the vent, and steam drifts across the bank after the last splash.</p>
+<figure>
+  <a href="img/imperial-eruption.jpg"><img src="img/imperial-eruption.jpg" alt="Simulated spray rising above the main vent with a veil of steam drifting left."></a>
+  <figcaption>Unity study, version 7, about six seconds into the sequence. The timing follows visible bursts in
+  reference videos. The jet height and flow are visual estimates. The clips contain cuts, so the time between
+  eruptions remains unknown.</figcaption>
+</figure>
+<h3 id="imperial-column">Two bursts at the same instant</h3>
+<p>In version 8 the water rises as a connected mass before it breaks into spray. The two views below show
+the same instant, 5.55 seconds after the start, in two runs. Compare the height of the crest against the
+far bank and the way the second surge leans to the right.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem">
+  <figure>
+    <a href="img/imperial-column-10.jpg"><img src="img/imperial-column-10.jpg" alt="A tall surge with a compact crest above the vent."></a>
+    <figcaption>First run. A higher crest rises above a broad white base.</figcaption>
+  </figure>
+  <figure>
+    <a href="img/imperial-column-12.jpg"><img src="img/imperial-column-12.jpg" alt="A lower surge tilting to the right over the same vent."></a>
+    <figcaption>Second run. Water spreads out sooner and the peak stays lower.</figcaption>
+  </figure>
+</div>
+<p>The sequence keeps the opening pause and the smaller final splashes seen in the footage. Each burst
+varies in strength, duration, direction and how it splits. These are visual approximations.</p>
+<h4>How does the water break apart?</h4>
+<p>Version 9 tests three ways to simulate water rising through the same model vent in Blender.
+All three start with a small splash about 1.2 metres high. The main burst reaches about
+4.9 metres on the left, 3.7 in the middle and 4.6 on the right. These heights describe the simulation.
+The middle burst takes about half a second longer to peak.</p>
+<figure>
+  <a href="img/imperial-fluid-comparison.jpg"><img src="img/imperial-fluid-comparison.jpg" alt="Three simulated water surfaces. Both outer columns have risen higher than the middle one."></a>
+  <figcaption>At 3.10 seconds the water looks solid across much of the left column.</figcaption>
+</figure>
+<figure>
+  <a href="img/imperial-fluid-particles.jpg"><img src="img/imperial-fluid-particles.jpg" alt="The same instant with the water samples visible. A thin sheet falls away to the left of the dense core."></a>
+  <figcaption>The same water samples reveal gaps that the smooth surface hides. The steam is switched off.</figcaption>
+</figure>
+<figure>
+  <a href="img/imperial-fluid-froth.jpg"><img src="img/imperial-fluid-froth.jpg" alt="The same FLIP crest with bright white water on the left and a more translucent blue-grey centre on the right."></a>
+  <figcaption>The original shading on the left turns almost all rising water white. On the right, the same motion keeps more colour in dense water and shows brighter spray where the jet thins.</figcaption>
+</figure>
+<p>The first test gives the most uneven crest, but the water still spreads into a wider sheet than in the footage.
+Later, falling water hits the sides of the test area and shoots upwards. That part needs a wider test area.</p>
+<h4>What keeps the column rising?</h4>
+<p>Version 10 feeds new water through an opening in the model vent floor. The flow varies through the main
+burst. Water spilling over the sides can leave the test area. The team chose the depth and flow for
+the experiment. The footage does not show the real plumbing.</p>
+<figure>
+  <a href="img/imperial-conduit-section.jpg"><img src="img/imperial-conduit-section.jpg" alt="A cutaway at three seconds shows gold water entering the centre of a taller cyan jet from below."></a>
+  <figcaption>Gold marks water that entered within the last three quarters of a second. Cyan marks earlier inflow. Blue-grey marks the original pool.</figcaption>
+</figure>
+<figure>
+  <a href="img/imperial-conduit-comparison.jpg"><img src="img/imperial-conduit-comparison.jpg" alt="Water still rises and leans right in the left panel. The right panel shows a low splash after the supply stops."></a>
+  <figcaption>Both runs start with the same burst. The inlet on the right closes after 2.32 seconds. By 4.67 seconds, only the left run has a second tall crest.</figcaption>
+</figure>
+<p>Between 2.5 and 4.5 seconds, newly supplied water rose through the falling water in all 60 frames of the sustained run. That happened in 17 frames of the other run.</p>
+<h4>The same burst in the Imperial scene</h4>
+<p>Unity replays the simulated water above the existing pool. The supply also sets the strength of the ripples and steam. Both cameras follow the same six seconds.</p>
+<figure>
+  <a href="img/imperial-unity10-rim.jpg"><img src="img/imperial-unity10-rim.jpg" alt="Turquoise water and underwater fissures in the foreground with a tall jet across the pool."></a>
+  <figcaption>From the rim at three seconds, the first tall crest rises against the trees.</figcaption>
+</figure>
+<figure>
+  <a href="img/imperial-unity10-vent.jpg"><img src="img/imperial-unity10-vent.jpg" alt="A narrow jet leans to the right above falling water and low steam."></a>
+  <figcaption>The closer view at 4.67 seconds shows the next jet leaning out of the falling spray.</figcaption>
+</figure>
+<h4>From a steady jet to separate bursts</h4>
+<p>In version 11, short surges travel across a wider opening. The supply drops between peaks, allowing the crown to spread and fall as the next surge rises. The model approximates expansion near the surface and lets the upper spray travel under gravity and drag.</p>
+<figure>
+  <a href="img/imperial-pulses.jpg"><img src="img/imperial-pulses.jpg" alt="At the same time in two Unity runs the left column stays connected while spray fans out above a lower mass on the right."></a>
+  <figcaption>At 2.67 seconds the two versions show different stages of breakup from the same camera. The inlet shape, timing, spray motion and shading all changed together.</figcaption>
+</figure>
+<h4>What happens when the water lands</h4>
+<p>Version 12.1 keeps the dense column and spray from version 11. A reflective surface follows the water near the vent. Falling water adds foam and ripples to the pool. Two other simulations vary the timing, strength and direction of the surges.</p>
+<figure>
+  <a href="img/imperial-surface.jpg"><img src="img/imperial-surface.jpg" alt="Two views of the same dense blue column with differences in the water around its base."></a>
+  <figcaption>At 2.67 seconds the crest has the same shape in both views. Look below the vent on the right for the patch of disturbed water. Both cameras use Tangled Creek's 72 degree field of view.</figcaption>
+</figure>
+<h4>When pressure lifts the pool</h4>
+<p>In version 13, water enters slowly through a wider opening. Pockets of pressure rise below the surface and briefly lift the surrounding water. The bulge opens into sheets that break apart as the next pulse rises. The timing and strength of each pocket are estimates.</p>
+<figure>
+  <a href="img/imperial-fountain.jpg"><img src="img/imperial-fountain.jpg" alt="A narrow jet on the left and a wider crown of falling water on the right."></a>
+  <figcaption>Two simulations at 2.67 seconds with the same camera and water rendering. The jet on the left remains available for cone geyser studies.</figcaption>
+</figure>
+<p>In the first pair of simulations, the rising water near the base typically spanned 1.43 metres for the jet and 2.61 metres for the fountain. The comparison measures the middle 90 percent of fast rising water between 0.6 and 1.5 metres above the pool. These figures describe the model.</p>
+<h4>Keeping the water rising</h4>
+<p>The pressure pockets lifted a wide sheet, but the sheet often fell back before the next surge arrived. Version 14 returns to a pulsing supply from below. Water rises through a wider, curved opening. Different parts of that opening surge at slightly different times, so the crest rolls sideways while fresh water continues up the middle.</p>
+<figure>
+  <a href="img/imperial-broad.jpg"><img src="img/imperial-broad.jpg" alt="Three simultaneous views of the narrow jet, a low splash and a broad rising column with a spreading crest."></a>
+  <figcaption>At 2.4 seconds, the jet on the left is breaking up. The pressure-driven sheet in the middle has fallen back. The broad flow on the right still has a rising core. All three use the same water rendering and lens.</figcaption>
+</figure>
+<p>In the first take the new flow measured 1.86 metres across near the base, about 30 percent wider than the original jet. The model also supplied more water over six seconds, about 19.7 cubic metres compared with 7.7. The experiment changes both the opening and the flow rate. These numbers describe the simulation.</p>
+<h4>A fresh burst each time</h4>
+<p>Version 15 builds each burst as the scene runs. A steady supply keeps water rising through the middle while six to nine pulses change its speed and direction. Water falling back into the pool makes ripples, foam and smaller splashes.</p>
+<figure>
+  <a href="img/imperial-live.jpg"><img src="img/imperial-live.jpg" alt="Three views of Imperial Geyser. A split crest rises on the left, a tall fan of spray opens in the middle and a dense column rises on the right."></a>
+  <figcaption>Three bursts at 2.4 seconds, seen from the same spot. The middle burst has already thrown water into a wide arc. The other two are still building.</figcaption>
+</figure>
+<p>Across three trials the rising water near the base typically spanned 1.81 to 2.04 metres. With the same sampling, the three earlier recordings in version 14 spanned 1.82 to 1.94 metres. These measurements describe the model. The short pause between demonstrations is a test setting. The timing of real bursts is still a separate question.</p>
+<h4>Pauses between eruptions</h4>
+<p>In one video, a high crest around 113 seconds gives way to a series of lower splashes. A strong crest rises again around 127 seconds. Version 16 lets the vent weaken and surge again within an eruption. Between eruptions, the water settles and a new sequence starts automatically.</p>
+<p>The model schedules the next sequence 34 to 42 seconds after the last pulse. The camera changes and limited number of complete cycles make this a working estimate. The videos show relative changes in height more clearly than they show absolute heights.</p>
+<p><a href="data.html#ref-imperial">Imperial Geyser references</a> · <a href="progress.html#dec-20">Development notes</a></p>
+
 <h2 id="trees">Trees and structures</h2>
 <p>Every tree is a tree top found in the lidar canopy height model: 1,089,169 trees in the core area (272 per
 hectare), sorted into conifer, shaded conifer, deciduous and standing dead from the lidar, the photo colour and
@@ -91,7 +213,7 @@ fallen logs (34,895) are lidar candidates found with untested thresholds, shown 
 </figure>
 
 <div class="pn"><a href="index.html">&larr; Overview</a><a href="groundcover.html">Ground types &rarr;</a></div>
-<footer>Built 2026-12-19 from the project's change log, research log and pipeline outputs. Work in progress: pages are
+<footer>Built 2026-12-20 from the project's change log, research log and pipeline outputs. Work in progress: pages are
 updated as the project develops. Data sources and their terms are listed on <a href="data.html">Data and sources</a>.</footer>
 </div>
 </body>
