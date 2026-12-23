@@ -51,7 +51,7 @@ ul.refs{list-style:none;padding:0}
 </header>
 <nav><a href="index.html">Overview</a><b>Terrain</b><a href="groundcover.html">Ground types</a><a href="animals.html">Animals</a><a href="progress.html">Progress log</a><a href="data.html">Data and sources</a></nav>
 <h2 id="lidar">Ground from lidar</h2>
-<p>The ground is the USGS 3DEP lidar survey of Yellowstone, flown from September 29 to October 6, 2020
+<p>The ground is the USGS 3DEP lidar survey of Yellowstone (<a href="data.html#ref-lidar">source</a>), flown from September 29 to October 6, 2020
 (project WY_YellowstoneNP_2020_D20). The core area alone has 160 tiles of 500 m and 1,819,011,952 points, about 45
 per square metre. Each 0.5 m ground cell is the mean height of the lidar ground returns that fall in it. Where a
 cell has none, the 1 m and then 2 m average of the same returns is used; where there is still nothing (deep water,
@@ -68,8 +68,8 @@ the USGS index, and there is no step at the seam between the two lidar projects.
 
 <h2 id="water">Rivers, lakes and hot springs</h2>
 <p>Water comes from official surveys, not from the ground shape: lidar water returns and breaklines, the USGS
-National Hydrography Dataset for creeks, and the park's own lake and river layers. Creeks once traced
-automatically from the terrain were removed. Hot springs and geysers come from USGS map I-1373 (Muffler and others)
+National Hydrography Dataset (<a href="data.html#ref-nhd">source</a>) for creeks, and the park's own lake and river layers (<a href="data.html#ref-parkgis">source</a>). Creeks once traced
+automatically from the terrain were removed. Hot springs and geysers come from USGS map I-1373 (<a href="data.html#ref-muffler">Muffler and others</a>)
 and USGS place names; before that was added, only 8 of 149 surveyed springs in the first game area held water.</p>
 
 <h3 id="imperial">Imperial Geyser between eruptions</h3>
@@ -84,7 +84,7 @@ splits around a small island and rejoins downstream.</p>
   <a href="img/imperial-runoff.jpg"><img src="img/imperial-runoff.jpg" alt="Overhead model with white mineral deposits west of the pool and an orange runoff channel to the southeast."></a>
   <figcaption>North is up. The western deposits, shoreline and channel follow the version 5 terrain model.</figcaption>
 </figure>
-<p>The team traced the visible edges against a June 2016 Google Earth image and used the ruler in that image
+<p>The team traced the visible edges against a June 2016 Google Earth image (<a href="data.html#ref-imperial">source</a>) and used the ruler in that image
 to set the scale. The model spans about 24 metres across the central fissure from west to east.
 That comparison checks the fit to the photograph. The underwater depths remain estimates. Hiding the water
 reveals the reshaped bed beneath the version 4 water surface.</p>
@@ -115,7 +115,7 @@ far bank and the way the second surge leans to the right.</p>
 <p>The sequence keeps the opening pause and the smaller final splashes seen in the footage. Each burst
 varies in strength, duration, direction and how it splits. These are visual approximations.</p>
 <h4>How does the water break apart?</h4>
-<p>Version 9 tests three ways to simulate water rising through the same model vent in Blender.
+<p>Version 9 tests three ways to simulate water rising through the same model vent in Blender (<a href="data.html#ref-zhu05">FLIP: Zhu and Bridson 2005</a>; <a href="data.html#ref-jiang15">APIC: Jiang et al. 2015</a>).
 All three start with a small splash about 1.2 metres high. The main burst reaches about
 4.9 metres on the left, 3.7 in the middle and 4.6 on the right. These heights describe the simulation.
 The middle burst takes about half a second longer to peak.</p>

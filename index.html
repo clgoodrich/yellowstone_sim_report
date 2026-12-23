@@ -52,10 +52,10 @@ ul.refs{list-style:none;padding:0}
 <nav><b>Overview</b><a href="terrain.html">Terrain</a><a href="groundcover.html">Ground types</a><a href="animals.html">Animals</a><a href="progress.html">Progress log</a><a href="data.html">Data and sources</a></nav>
 <h2 id="what">What this is</h2>
 <p>This project builds a piece of Yellowstone's Lower Geyser Basin as a game world from measured data, and puts
-elk and bison on it that behave like the real animals. The ground is built from the 2020 USGS airborne lidar survey
+elk and bison on it that behave like the real animals. The ground is built from the 2020 USGS airborne lidar survey (<a href="data.html#ref-lidar">USGS 3DEP, 2020</a>)
 (1.8 billion points over the core area). What the ground is made of (geyser sinter, microbial mats, meadow, forest
-floor, water) is mapped by a machine-learning model that reads lidar, aerial photos, radar and other satellite data together.
-The animals run on a simulation checked against published field studies.</p>
+floor, water) is mapped by a machine-learning model (<a href="data.html#ref-lightgbm17">Ke et al. 2017</a>) that reads lidar, aerial photos, radar and other satellite data (<a href="data.html#ref-naip19">NAIP</a>; <a href="data.html#ref-s1">Sentinel-1</a>; <a href="data.html#ref-nisar">NISAR</a>; <a href="data.html#ref-s2">Sentinel-2</a>; <a href="data.html#ref-landsat">Landsat</a>) together.
+The animals run on a simulation checked against published field studies (<a href="data.html">listed on Data and sources</a>).</p>
 <p>The rule for the whole project: <b>only official, surveyed or measured sources</b>. Values that are only calculated
 or interpolated are not filled in. Where the model or a hand label stands in for a measurement, the pages say so.</p>
 
@@ -86,7 +86,7 @@ south (Midway Geyser Basin, Biscuit Basin, Old Faithful) is the next large step.
 <tr><th>Part</th><th>What it does</th><th>Main data</th><th>Status</th></tr>
 <tr><td><a href="terrain.html">Terrain</a></td><td>0.5 m ground, rivers and lakes, hot springs, 1.09 million trees, buildings, bridges</td><td>USGS lidar 2020, USGS hydrography, NPS GIS, USGS hydrothermal map</td><td>Built for the whole game map</td></tr>
 <tr><td><a href="groundcover.html">Ground types</a></td><td>Eight ground types at 0.5 m, shown and toggled in the game</td><td>Lidar, NAIP aerial photos, Sentinel-1, NISAR, Sentinel-2, Landsat, USGS thermal maps</td><td>Core 40 km2; labels being improved</td></tr>
-<tr><td><a href="animals.html">Animals</a></td><td>About 96 elk and 195 bison with daily routines, herds, calves, water, shade and weather</td><td>Field studies, NPS herd counts, Old Faithful weather station</td><td>Running; stuck cases being reduced</td></tr>
+<tr><td><a href="animals.html">Animals</a></td><td>About 96 elk and 195 bison with daily routines, herds, calves, water, shade and weather</td><td>Field studies, NPS herd counts, Old Faithful weather station (<a href="data.html#ref-weather">OFAW4 record</a>)</td><td>Running; stuck cases being reduced</td></tr>
 </table>
 
 <h2 id="status">Where it stands (December 2026)</h2>

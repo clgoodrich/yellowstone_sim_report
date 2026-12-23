@@ -81,17 +81,17 @@ minerals and dry from wet plants; winter thermal images show warm ground.</p>
 </figure>
 <table>
 <tr><th>Input</th><th>Date</th><th>Pixel</th><th>Used for</th></tr>
-<tr><td>USGS 3DEP lidar</td><td>Sep-Oct 2020</td><td>0.5 m</td><td>Height above ground, canopy, roughness, return counts</td></tr>
-<tr><td>USDA NAIP aerial photo (red, green, blue, near-infrared)</td><td>Aug 18, 2019</td><td>0.5 m</td><td>Colour, greenness (NDVI), water index (NDWI)</td></tr>
-<tr><td>Sentinel-1 C-band radar, 29 passes</td><td>Jul-Sep 2020</td><td>10 m</td><td>Backscatter, its summer variation, polarisation ratio</td></tr>
-<tr><td>NISAR L-band radar, 12 passes</td><td>Jul-Aug 2026</td><td>10 m</td><td>Backscatter through grass and sedge</td></tr>
-<tr><td>Sentinel-2, 51 scenes</td><td>Jul-Sep 2019-20</td><td>10-20 m</td><td>Short-wave infrared minerals and plant moisture</td></tr>
-<tr><td>Landsat 8/9 surface temperature, 4 scenes</td><td>Jan-Mar 2019-21</td><td>30 m grid (about 100 m sensor)</td><td>Warm ground in winter</td></tr>
-<tr><td>USGS thermal areas (2023) and Lower Geyser Basin geologic map</td><td>2023; 1982 map</td><td>vector</td><td>Inside a thermal area, mapped sinter, distance to mapped water</td></tr>
+<tr><td>USGS 3DEP lidar (<a href="data.html#ref-lidar">source</a>)</td><td>Sep-Oct 2020</td><td>0.5 m</td><td>Height above ground, canopy, roughness, return counts</td></tr>
+<tr><td>USDA NAIP aerial photo (<a href="data.html#ref-naip19">source</a>) (red, green, blue, near-infrared)</td><td>Aug 18, 2019</td><td>0.5 m</td><td>Colour, greenness (NDVI), water index (NDWI) (<a href="data.html#ref-mcfeeters96">McFeeters 1996</a>)</td></tr>
+<tr><td>Sentinel-1 C-band radar (<a href="data.html#ref-s1">source</a>), 29 passes</td><td>Jul-Sep 2020</td><td>10 m</td><td>Backscatter, its summer variation, polarisation ratio</td></tr>
+<tr><td>NISAR L-band radar (<a href="data.html#ref-nisar">source</a>), 12 passes</td><td>Jul-Aug 2026</td><td>10 m</td><td>Backscatter through grass and sedge</td></tr>
+<tr><td>Sentinel-2, 51 scenes (<a href="data.html#ref-s2">source</a>)</td><td>Jul-Sep 2019-20</td><td>10-20 m</td><td>Short-wave infrared minerals and plant moisture</td></tr>
+<tr><td>Landsat 8/9 surface temperature (<a href="data.html#ref-landsat">source</a>), 4 scenes</td><td>Jan-Mar 2019-21</td><td>30 m grid (about 100 m sensor)</td><td>Warm ground in winter</td></tr>
+<tr><td>USGS thermal areas (2023) (<a href="data.html#ref-thermal">Vaughan et al.</a>) and Lower Geyser Basin geologic map (<a href="data.html#ref-geomap">Churchill et al. 2021</a>)</td><td>2023; 1982 map</td><td>vector</td><td>Inside a thermal area, mapped sinter, distance to mapped water</td></tr>
 <tr><td>Park GIS: land cover, fire history, lakes and rivers</td><td>various</td><td>vector</td><td>Hints only</td></tr>
 </table>
 <p>From these the pipeline builds 79 measures per cell, many at several window sizes (2 m, 5 m, 10 m), and a
-gradient-boosted tree model (LightGBM) learns which combinations mean which type.</p>
+gradient-boosted tree model (LightGBM) (<a href="data.html#ref-lightgbm17">Ke et al. 2017</a>) learns which combinations mean which type.</p>
 
 <h2 id="labels">The answer key</h2>
 <p>A model has to be shown examples. These are the weak point. The first set was 200 squares of 10 x 10 m, named by
@@ -129,7 +129,7 @@ photo textures) and on (right: each type with its own texture).</figcaption>
 <figure>
   <a href="img/pbr8_fpp_walk_step3_vs_gate1.jpg"><img src="img/pbr8_fpp_walk_step3_vs_gate1.jpg" alt="Walking height view near Fountain Paint Pot with shared textures and with eight ground textures."></a>
   <figcaption>Figure 6. Walking height near Fountain Paint Pot: the first version, where several types shared a
-  texture (left), and eight textures, one per type (right). The textures are CC0 photo scans from ambientCG.</figcaption>
+  texture (left), and eight textures, one per type (right). The textures are CC0 photo scans from ambientCG (<a href="data.html#ref-ambientcg">source</a>).</figcaption>
 </figure>
 <figure>
   <a href="img/labels_v2_ff100_fpp100.jpg"><img src="img/labels_v2_ff100_fpp100.jpg" alt="In-game views after the second label set."></a>
@@ -146,7 +146,7 @@ often confused with dry meadow (about 370 cells one way and 508 the other in tes
 <li><b>Coverage.</b> 40 of about 139 km2 of the game map. The south (Midway, Biscuit Basin, Old Faithful) has
 not been run and the model has not been checked there.</li>
 <li><b>Thermal detail.</b> Satellite thermal pixels are about 100 m, too coarse for pools a few metres across. A
-measured 1 m night-time airborne thermal survey of the basin (Utah State University for the NPS, 2010) exists but
+measured 1 m night-time airborne thermal survey of the basin (Utah State University for the NPS, 2010 (<a href="data.html#ref-neale14">Neale 2014</a>)) exists but
 has no public download.</li>
 </ul>
 

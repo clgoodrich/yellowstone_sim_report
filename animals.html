@@ -56,11 +56,12 @@ senses, a place in its herd and, with realism on, a bit of its own personality. 
 walk to water, shelter in the trees at midday, move between meadows, and split and rejoin. Calves stay near their
 mothers, nurse and make some of their own choices. Everything runs on the same lidar ground as the game: animals use
 real tree cover, keep out of hot springs and deep water, drink along the creek banks and avoid steep banks.</p>
-<p>A game day is a true 24 hours with fixed 0.1 s steps, so behaviour does not change with playback speed.  Weather through the day follows the Old Faithful weather station
+<p>A game day is a true 24 hours with fixed 0.1 s steps, so behaviour does not change with playback speed.  Weather through the day follows the Old Faithful weather station (<a href="data.html#ref-weather">source</a>)
 record for summer 2024, as recorded, with no gaps filled in.</p>
 
 <h2 id="numbers">How many animals</h2>
-<p>Herd sizes follow the National Park Service: the Madison-Firehole elk are "less than 100 animals", and summer bison
+<p>Herd movement follows the zones of <a href="data.html#ref-couzin02">Couzin and others (2002)</a>, with informed leaders after <a href="data.html#ref-couzin05">Couzin and others (2005)</a>. Other methods the animal code draws on are listed on <a href="data.html">Data and sources</a>.</p>
+<p>Herd sizes follow the National Park Service (<a href="data.html#ref-nps">source</a>): the Madison-Firehole elk are "less than 100 animals", and summer bison
 groups average about 200. The game runs four elk herds of 22 plus 8 bulls (96 elk) and three bison herds of 65 (195
 bison). The split into herds is a tuning choice, not a measurement.</p>
 
@@ -68,16 +69,16 @@ bison). The split into herds is a tuning choice, not a measurement.</p>
 <figure>
   <a href="img/elk_budget.png"><img src="img/elk_budget.png" alt="Bar chart of the share of the day elk spend feeding, resting and moving, simulated and wild." style="max-width:34rem"></a>
   <figcaption>Figure 1. How elk split their day: simulated 24 h runs (December 8, before the summer herd sizes) against wild Rocky Mountain elk in Green and
-  Bear (1990), which found 51 % feeding, 36 % resting and 11 % moving (from the paper's abstract). The simulated elk
+  Bear (1990) (<a href="data.html#ref-green">source</a>), which found 51 % feeding, 36 % resting and 11 % moving (from the paper's abstract). The simulated elk
   move too little and rest too much.</figcaption>
 </figure>
 <ul>
 <li><b>Field studies set the rules and the targets.</b> Vigilance (time spent watching for danger) comes from
-Laundr&eacute; and others (2001); bison nursing from Hasspacher and Sambraus (2005); the four-part elk day from Roberts
-and others (2017); how long elk stay away from a grazed patch from Seidel and Boyce (2015). The full list, with how
+Laundr&eacute; and others (2001) (<a href="data.html#ref-laundre">source</a>); bison nursing from Hasspacher and Sambraus (2005) (<a href="data.html#ref-hasspacher">source</a>); the four-part elk day from Roberts
+and others (2017) (<a href="data.html#ref-roberts">source</a>); how long elk stay away from a grazed patch from Seidel and Boyce (2015) (<a href="data.html#ref-seidel">source</a>). The full list, with how
 far each was used, is on <a href="data.html">Data and sources</a>.</li>
 <li><b>Hunting was checked against wolf research.</b> With predators on, catches per chase rose from 27 % to 64 %
-once prey could tire, against 52 % in the wolf ethogram of MacNulty and others (2007), used only as a yardstick
+once prey could tire, against 52 % in the wolf ethogram of MacNulty and others (2007) (<a href="data.html#ref-macnulty07">source</a>), used only as a yardstick
 (its authors say those figures are not hunting success rates). Predators are off by default while the grazing
 behaviour is refined.</li>
 <li><b>Every change is tested against saved runs.</b> Over 370 automated tests, and with the realism switches off,
